@@ -370,7 +370,50 @@ footer{
         font-size:2.2rem;
     }
 }
+/* =========================
+   文字動態效果
+========================= */
 
+.section-title,
+.card-content h3,
+.card-content p,
+footer {
+    animation: textMove 1s ease both;
+}
+
+/* 商品文字依序出現 */
+.card:nth-child(1) .card-content {
+    animation: textMove 0.8s ease 0.1s both;
+}
+
+.card:nth-child(2) .card-content {
+    animation: textMove 0.8s ease 0.2s both;
+}
+
+.card:nth-child(3) .card-content {
+    animation: textMove 0.8s ease 0.3s both;
+}
+
+.card:nth-child(4) .card-content {
+    animation: textMove 0.8s ease 0.4s both;
+}
+
+.card:nth-child(5) .card-content {
+    animation: textMove 0.8s ease 0.5s both;
+}
+
+/* 文字由下往上浮現 */
+@keyframes textMove {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 </style>
 </head>
 
