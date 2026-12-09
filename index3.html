@@ -371,7 +371,50 @@ footer{
     }
 }
 
-</style>
+/* =========================
+   文字動態效果
+========================= */
+
+.section-title,
+.card-content h3,
+.card-content p,
+footer {
+    animation: textMove 1s ease both;
+}
+
+/* 商品文字依序出現 */
+.card:nth-child(1) .card-content {
+    animation: textMove 0.8s ease 0.1s both;
+}
+
+.card:nth-child(2) .card-content {
+    animation: textMove 0.8s ease 0.2s both;
+}
+
+.card:nth-child(3) .card-content {
+    animation: textMove 0.8s ease 0.3s both;
+}
+
+.card:nth-child(4) .card-content {
+    animation: textMove 0.8s ease 0.4s both;
+}
+
+.card:nth-child(5) .card-content {
+    animation: textMove 0.8s ease 0.5s both;
+}
+
+/* 文字由下往上浮現 */
+@keyframes textMove {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}</style>
 </head>
 
 <body>
@@ -391,7 +434,7 @@ footer{
 <section class="gallery">
 
     <h2 class="section-title">
-        Character Goods
+        周 邊 商 品
     </h2>
 
     <div class="gallery-grid">
@@ -450,10 +493,10 @@ footer{
 
             <div class="card-content">
 
-                <h3>夜燈</h3>
+                <h3>小夜燈</h3>
 
                 <p>
-                    一個能在暗處發光的夜燈，能幫忙照亮周圍，讓你在暗處也能看清
+                   一個能在暗處發光的夜燈，能幫忙照亮周圍，讓你在暗處也能看清
                 </p>
 
             </div>
@@ -469,7 +512,7 @@ footer{
                 <h3>名片盒</h3>
 
                 <p>
-                    以特有種為主題的名片盒，就像你一樣，獨一無二，那麼，你何不也用這個充滿特色的名片盒介紹獨一無二的你呢?
+                     以特有種為主題的名片盒，就像你一樣，獨一無二，那麼，你何不也用這個充滿特色的名片盒介紹獨一無二的你呢?
                 </p>
 
             </div>
@@ -485,7 +528,7 @@ footer{
 ========================= -->
 
 <footer>
-    特有萌典 
+    特有萌典
 </footer>
 
 <!-- =========================
@@ -552,6 +595,33 @@ setInterval(()=>{
 }, 4500);
 
 </script>
+
+<script>
+// 保留原始文字及輪播程式，僅增加文字動畫。
+(() => {
+  function wrap(el, cls, delay) {
+    if (!el || !el.textContent.trim()) return;
+    const mask=document.createElement('span'); mask.className='text-mask';
+    const inner=document.createElement('span'); inner.className=cls;
+    inner.style.setProperty('--delay',delay+'ms');
+    while(el.firstChild) inner.appendChild(el.firstChild);
+    mask.appendChild(inner); el.appendChild(mask);
+  }
+  wrap(document.querySelector('.tag'),'text-drop',0);
+  const heading=document.querySelector('.character-info h1');
+  if(heading){
+    const value=heading.textContent.trim(); heading.setAttribute('aria-label',value);
+    const mask=document.createElement('span'); mask.className='text-mask'; mask.setAttribute('aria-hidden','true');
+    Array.from(value).forEach((c,i)=>{const span=document.createElement('span');span.className='text-char';span.textContent=c;span.style.setProperty('--i',i);mask.appendChild(span)});
+    heading.replaceChildren(mask);
+  }
+  document.querySelectorAll('.info-box').forEach((box,i)=>{
+    wrap(box.querySelector('h3'),'text-drop',400+i*180);
+    wrap(box.querySelector('p'),'text-up',650+i*180);
+  });
+})();
+</script>
+
 
 </body>
 </html>
