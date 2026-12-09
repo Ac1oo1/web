@@ -5,11 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>你是甚麼特有種?</title>
-    <link href="https://fonts.googleapis.com/css2?family=jf-openhuninn&display=swap" rel="stylesheet">
+
+<!-- 圓體：jf open 粉圓 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 
 <style>
 body {
-    font-family: "jf open 粉圓", "jf-openhuninn", sans-serif;
+    font-family: "Huninn", sans-serif;
     background: #f5f5f5;
     margin: 30px;
 }
@@ -23,8 +27,12 @@ body {
     box-shadow: 0 0 10px rgba(0,0,0,.15);
 }
 
-h1 { text-align: center; 
-     color: #965f17;
+h1 {
+    text-align: center;
+    color: #965f17;
+    font-size: 36px;
+    font-family: "Huninn", sans-serif;
+    font-weight: normal;
 }
 
 .question {
@@ -41,13 +49,16 @@ h1 { text-align: center;
     gap: 12px;
 }
 
-label { cursor: pointer; }
+label {
+    cursor: pointer;
+}
 
 button {
     margin-top: 25px;
     width: 100%;
     padding: 15px;
     font-size: 18px;
+    font-family: inherit;
     border: none;
     background: #965f17;
     color: white;
@@ -55,7 +66,9 @@ button {
     cursor: pointer;
 }
 
-button:hover { background: #965f17; }
+button:hover {
+    background: #965f17;
+}
 
 button:disabled {
     background: #888;
@@ -100,9 +113,21 @@ button:disabled {
 }
 
 @media (max-width: 600px) {
-    body { margin: 10px; }
-    .container { padding: 15px; }
-    .options { flex-direction: column; }
+    body {
+        margin: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .options {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
@@ -130,7 +155,7 @@ button:disabled {
 
 <script>
 // ============================================
-// 1. 請換成你自己的 Apps Script /exec 網址
+// 1. Google Apps Script 網址
 // ============================================
 const GOOGLE_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycby0RQ78iR6Pr4EVEWV321pb1MZ1qjNsSVddMXVmVlgbV8ZRXVXHeqDXjB1LuQ1ZXqE7/exec";
@@ -170,8 +195,6 @@ const REVERSE_ITEMS = [2, 5, 7, 8, 11];
 
 // ============================================
 // 3. 結果資料
-// 其餘結果先使用原本的預設文字，請自行補上
-// 真正的特有種名稱及介紹。
 // ============================================
 const RESULTS = {
 
@@ -398,6 +421,7 @@ const RESULTS = {
     }
 
 };
+
 // ============================================
 // 4. 自動產生題目
 // ============================================
@@ -540,7 +564,7 @@ async function calculateScore() {
         }));
 
         // no-cors 模式不能讀取伺服器回應。
-        // 因此 fetch 完成不代表試算表一定已寫入。
+        // fetch 完成不代表試算表一定已寫入。
         await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
